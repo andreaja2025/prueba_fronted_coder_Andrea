@@ -27,6 +27,16 @@ body {
   background-color: var(--color-bg);
   color: var(--color-text);
   line-height: 1.6;
+  /*
+    Líneas diagonales y brillo verde arriba de la página, como en el diseño.
+    Van en el body (y no en .hero) para que también queden detrás del menú
+    y no se vea un corte entre el encabezado y el hero.
+  */
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(214, 249, 138, 0.12), transparent 50%),
+    repeating-linear-gradient(120deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 40px);
+  background-size: 100% 760px;
+  background-repeat: no-repeat;
 }
 
 img {
@@ -195,6 +205,27 @@ section {
   top: 7px;
 }
 
+/* Al abrir el menú las tres rayas se convierten en una X */
+.menu-icon,
+.menu-icon::before,
+.menu-icon::after {
+  transition: transform 0.2s, top 0.2s, background-color 0.2s;
+}
+
+.menu-toggle:checked + .menu-button .menu-icon {
+  background-color: transparent;
+}
+
+.menu-toggle:checked + .menu-button .menu-icon::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.menu-toggle:checked + .menu-button .menu-icon::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
 /* En móvil el menú empieza oculto */
 .main-nav {
   display: none;
@@ -229,10 +260,6 @@ section {
 .hero {
   text-align: center;
   padding: 80px 0 96px;
-  /* Líneas diagonales y un brillo verde como en el diseño */
-  background-image:
-    repeating-linear-gradient(120deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 40px),
-    radial-gradient(circle at 15% 10%, rgba(214, 249, 138, 0.12), transparent 50%);
 }
 
 .hero-title {
@@ -502,6 +529,10 @@ section {
   width: 56px;
   height: 56px;
   border-radius: 50%;
+  /* La foto se recorta en vez de estirarse si no es cuadrada */
+  object-fit: cover;
+  /* No se encoge aunque el nombre sea largo */
+  flex-shrink: 0;
 }
 
 .testimonial-name {
@@ -514,17 +545,120 @@ section {
   margin: 0;
 }
 
+/* En las tarjetas sin elegir el testimonio va en gris, como en la referencia */
 .testimonial-text {
   margin: 0;
   font-size: 0.875rem;
   line-height: 1.8;
+  color: var(--color-muted);
+}
+
+/* Quito el margen que el navegador le pone al párrafo dentro del blockquote */
+.testimonial-text p {
+  margin: 0;
+}
+
+/* En la tarjeta elegida el testimonio va oscuro para leerse sobre el lima */
+.testimonial-card:target .testimonial-text,
+.carousel:not(:has(.testimonial-card:target)) .testimonial-card:first-child .testimonial-text {
+  color: var(--color-on-accent);
+}
+
+/* ===== Pie de página ===== */
+.site-footer {
+  background-color: var(--color-footer);
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+
+.footer-copy {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.footer-links a {
+  color: var(--color-text);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--color-accent);
 }
 
 /* ===== Ajustes para pantallas grandes ===== */
 @media (min-width: 768px) {
 
-  .testimonial-text p {
-    flex-basis: 45%;
+  /* Menú: en escritorio se oculta la hamburguesa y los enlaces van en fila a la derecha */
+  .menu-button {
+    display: none;
+  }
+
+  .main-nav {
+    display: block;
+    width: auto;
+  }
+
+  .nav-list {
+    display: flex;
+    gap: 28px;
+    margin: 0;
+  }
+
+  .nav-link {
+    padding: 0;
+  }
+
+  /* Hero: título más grande en dos líneas centrado */
+  .hero {
+    padding: 120px 0 160px;
+  }
+
+  .hero-title {
+    font-size: 3.25rem;
+    max-width: 820px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .section-title {
+    font-size: 2.25rem;
+  }
+
+  /* Nosotros: texto a la izquierda e imagen a la derecha */
+  .about-content {
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+  }
+
+  /* Cómo funciona: texto a la izquierda y lista de servicios a la derecha */
+  .services-content {
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  /* Preguntas a la izquierda y boletín a la derecha */
+  .faq-content {
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
   }
 
   .carousel-dot {
@@ -535,7 +669,10 @@ section {
   .footer-content {
     flex-direction: row;
     justify-content: space-between;
-    padding: 96px 0;
+    align-items: center;
+    /* Solo arriba y abajo, para no borrar el padding lateral del wrapper */
+    padding-top: 40px;
+    padding-bottom: 40px;
   }
 
   /* El padding izquierdo es el mismo margen que deja el wrapper de 1120px */
@@ -544,9 +681,9 @@ section {
     scroll-padding-left: max(20px, calc((100% - 1120px) / 2 + 20px));
   }
 
-  /* Tarjetas anchas para que la tercera quede cortada como en la referencia */
+  /* Tarjetas anchas para que la tercera quede cortada a la mitad como en la referencia */
   .testimonial-card {
-    flex-basis: 420px;
+    flex-basis: 480px;
     padding: 32px;
   }
 
