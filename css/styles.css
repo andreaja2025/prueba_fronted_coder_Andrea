@@ -415,35 +415,78 @@ section {
   gap: 12px;
 }
 
+/* Indicadores redondos como las flechas de la referencia */
 .carousel-dot {
-  width: 40px;
-  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
   background-color: var(--color-surface);
+  color: var(--color-muted);
+  font-weight: 600;
+  text-decoration: none;
   border-radius: 50%;
+  transition: background-color 0.2s;
 }
 
 .carousel-dot:hover {
-  background-color: var(--color-accent);
+  color: var(--color-text);
 }
 
-/* Carrusel con scroll horizontal; scroll-snap hace que cada tarjeta quede bien ubicada */
+/*
+  Indicador activo en color acento.
+  :target es la tarjeta cuyo id está en la URL.
+  Con :has() reviso cuál tarjeta está activa y pinto su indicador.
+*/
+.testimonials:has(#testimonial-1:target) .carousel-dot[href="#testimonial-1"],
+.testimonials:has(#testimonial-2:target) .carousel-dot[href="#testimonial-2"],
+.testimonials:has(#testimonial-3:target) .carousel-dot[href="#testimonial-3"],
+.testimonials:not(:has(.testimonial-card:target)) .carousel-dot[href="#testimonial-1"] {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+/*
+  Carrusel con scroll horizontal.
+  scroll-snap hace que al moverlo cada tarjeta quede alineada al inicio.
+  El padding izquierdo alinea la primera tarjeta con el título y por la derecha
+  las tarjetas siguen hasta el borde de la pantalla.
+*/
 .carousel {
   display: flex;
   gap: 20px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  padding-bottom: 12px;
+  padding: 0 20px 4px;
+  scroll-padding-left: 20px;
+  scrollbar-width: none;
+}
+
+/* Oculto la barra de scroll en Chrome y Safari; se navega con los indicadores */
+.carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
 }
 
 .testimonial-card {
   flex: 0 0 85%;
   scroll-snap-align: start;
+  /* Deja espacio arriba al saltar a la tarjeta para que se vean el título y los indicadores */
+  scroll-margin-top: 220px;
   background-color: var(--color-surface);
   border-radius: var(--radius-card);
-  padding: 24px;
+  padding: 28px;
+  transition: background-color 0.3s, color 0.3s;
 }
 
-.testimonial-card-featured {
+/* La tarjeta elegida se pinta de color acento; si no hay ninguna elegida, la primera */
+.testimonial-card:target,
+.carousel:not(:has(.testimonial-card:target)) .testimonial-card:first-child {
   background-color: var(--color-accent);
   color: var(--color-on-accent);
 }
@@ -451,138 +494,60 @@ section {
 .testimonial-author {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: 16px;
+  margin-bottom: 20px;
 }
 
 .testimonial-avatar {
-  width: 48px;
-  height: 48px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
 }
 
 .testimonial-name {
-  font-size: 1rem;
-  font-weight: 500;
+  font-size: 1.25rem;
+  font-weight: 400;
 }
 
 .testimonial-role {
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   margin: 0;
 }
 
 .testimonial-text {
   margin: 0;
   font-size: 0.875rem;
+  line-height: 1.8;
 }
 
-.testimonial-text p {
-  margin: 0;
-}
-
-/* ===== Pie de página ===== */
-.site-footer {
-  background-color: var(--color-footer);
-  padding: 24px 0;
-}
-
-.footer-content {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.footer-copy {
-  color: var(--color-muted);
-  font-size: 0.8125rem;
-  margin: 0;
-}
-
-.footer-links {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
-.footer-links a {
-  color: var(--color-muted);
-  font-size: 0.8125rem;
-  text-decoration: none;
-}
-
-.footer-links a:hover {
-  color: var(--color-accent);
-}
-
-/* ===== Tablet ===== */
+/* ===== Ajustes para pantallas grandes ===== */
 @media (min-width: 768px) {
-  .hero-title {
-    font-size: 2.75rem;
-  }
 
-  .section-title {
-    font-size: 2rem;
-  }
-
-  .about-content,
-  .services-content,
-  .faq-content {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .faq-content {
-    align-items: center;
-  }
-
-  .testimonial-card {
+  .testimonial-text p {
     flex-basis: 45%;
+  }
+
+  .carousel-dot {
+    width: 56px;
+    height: 56px;
   }
 
   .footer-content {
     flex-direction: row;
     justify-content: space-between;
-    align-items: center;
-  }
-}
-
-/* ===== Escritorio ===== */
-@media (min-width: 1000px) {
-  /* En escritorio el menú siempre se ve y el botón hamburguesa se oculta */
-  .menu-button {
-    display: none;
-  }
-
-  .main-nav {
-    display: block;
-    width: auto;
-  }
-
-  .nav-list {
-    display: flex;
-    gap: 28px;
-    margin: 0;
-  }
-
-  .nav-link {
-    padding: 0;
-  }
-
-  .hero {
-    padding: 120px 0 140px;
-  }
-
-  .hero-title {
-    font-size: 3.5rem;
-  }
-
-  section {
     padding: 96px 0;
   }
 
-  .testimonial-card {
-    flex-basis: 31%;
+  /* El padding izquierdo es el mismo margen que deja el wrapper de 1120px */
+  .carousel {
+    padding-left: max(20px, calc((100% - 1120px) / 2 + 20px));
+    scroll-padding-left: max(20px, calc((100% - 1120px) / 2 + 20px));
   }
+
+  /* Tarjetas anchas para que la tercera quede cortada como en la referencia */
+  .testimonial-card {
+    flex-basis: 420px;
+    padding: 32px;
+  }
+
 }
