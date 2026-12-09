@@ -1,10 +1,15 @@
 # Prueba Técnica Frontend · Coder Junior
 ## Coder: Andrea Julieth Arias Cantillo
 _Clan: Turing_
-_Cohorte 8_
-_Repositorio:_
-_Sitio publicado:_
 
+_Cohorte 8_
+
+```
+_Repositorio:_ 
+
+_Sitio publicado:_ https://andreaja2025.github.io/prueba_fronted_coder_Andrea/
+
+```
 ## Capturas
 
 - Móvil (375 px):
