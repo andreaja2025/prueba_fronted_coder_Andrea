@@ -1,0 +1,588 @@
+/* ===== Variables de diseño ===== */
+:root {
+  --color-bg: #0D121C;
+  --color-surface: #1C2333;
+  --color-footer: #1E293B;
+  --color-accent: #D6F98A;
+  --color-text: #FFFFFF;
+  --color-muted: #8A93A6;
+  --color-on-accent: #0D121C;
+  --color-error: #FF6B6B;
+
+  --font-main: 'Inter', sans-serif;
+  --radius-pill: 999px;
+  --radius-card: 24px;
+}
+
+/* ===== Reset básico ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-main);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.2;
+}
+
+/* El scroll suave hace que los enlaces del menú se muevan despacio a cada sección */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Oculta el texto en pantalla pero los lectores de pantalla sí lo leen */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  top: -50px;
+  left: 16px;
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  z-index: 100;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Ancho máximo del contenido para que no se estire en pantallas grandes */
+.wrapper {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.text-accent {
+  color: var(--color-accent);
+}
+
+/* Contorno visible cuando se navega con el teclado */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible,
+.menu-toggle:focus-visible + .menu-button {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.button {
+  display: inline-block;
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-family: var(--font-main);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 10px 22px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.button:hover {
+  opacity: 0.8;
+}
+
+.tag {
+  display: inline-block;
+  background-color: var(--color-surface);
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: var(--radius-pill);
+  padding: 4px 12px;
+  margin: 0 0 12px;
+}
+
+.section-title {
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.section-text {
+  color: var(--color-muted);
+  margin: 0 0 24px;
+}
+
+section {
+  padding: 64px 0;
+}
+
+/* ===== Encabezado ===== */
+.header-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.logo {
+  color: var(--color-text);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* El checkbox no se ve, solo se usa la etiqueta label como botón */
+.menu-toggle {
+  position: absolute;
+  opacity: 0;
+}
+
+.menu-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+}
+
+/* Las tres rayas del menú hamburguesa */
+.menu-icon,
+.menu-icon::before,
+.menu-icon::after {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background-color: var(--color-text);
+  position: relative;
+}
+
+.menu-icon::before,
+.menu-icon::after {
+  content: "";
+  position: absolute;
+}
+
+.menu-icon::before {
+  top: -7px;
+}
+
+.menu-icon::after {
+  top: 7px;
+}
+
+/* En móvil el menú empieza oculto */
+.main-nav {
+  display: none;
+  width: 100%;
+}
+
+/* Cuando el checkbox está marcado se muestra el menú */
+.menu-toggle:checked ~ .main-nav {
+  display: block;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+
+.nav-link {
+  display: block;
+  color: var(--color-text);
+  font-size: 0.875rem;
+  text-decoration: none;
+  padding: 10px 0;
+}
+
+.nav-link:hover,
+.nav-link-active {
+  color: var(--color-accent);
+}
+
+/* ===== Hero ===== */
+.hero {
+  text-align: center;
+  padding: 80px 0 96px;
+  /* Líneas diagonales y un brillo verde como en el diseño */
+  background-image:
+    repeating-linear-gradient(120deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 40px),
+    radial-gradient(circle at 15% 10%, rgba(214, 249, 138, 0.12), transparent 50%);
+}
+
+.hero-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.hero-text {
+  color: var(--color-muted);
+  max-width: 560px;
+  margin: 0 auto 32px;
+}
+
+/* ===== Formularios de correo ===== */
+.subscribe-form {
+  display: flex;
+  max-width: 400px;
+  margin: 0 auto;
+  border: 1px solid var(--color-muted);
+  border-radius: var(--radius-pill);
+  padding: 4px;
+}
+
+.subscribe-input {
+  flex: 1;
+  min-width: 0;
+  background-color: transparent;
+  color: var(--color-text);
+  font-family: var(--font-main);
+  font-size: 0.875rem;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 8px 16px;
+}
+
+.subscribe-input::placeholder {
+  color: var(--color-muted);
+}
+
+/* Si el correo está mal escrito el borde del formulario se pone rojo */
+.subscribe-form:has(.subscribe-input:not(:placeholder-shown):invalid) {
+  border-color: var(--color-error);
+}
+
+.subscribe-form-small {
+  margin: 0;
+}
+
+/* ===== Nosotros ===== */
+.about-content {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+}
+
+.about-image {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-card);
+}
+
+/* ===== Cómo funciona ===== */
+.services-content {
+  display: grid;
+  gap: 40px;
+}
+
+.services-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.service-item {
+  display: flex;
+  gap: 16px;
+}
+
+.service-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  border-radius: 50%;
+}
+
+.service-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.service-text {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+/* ===== Preguntas frecuentes ===== */
+.faq-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 48px;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--color-surface);
+}
+
+.faq-item:first-of-type {
+  border-top: 1px solid var(--color-surface);
+}
+
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.9375rem;
+  padding: 20px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+/* Quito la flecha que trae el navegador y pongo un círculo con + */
+.faq-question::-webkit-details-marker {
+  display: none;
+}
+
+.faq-question::after {
+  content: "+";
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 700;
+  border-radius: 50%;
+}
+
+.faq-item[open] .faq-question::after {
+  content: "−";
+}
+
+.faq-answer {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  margin: 0 0 20px;
+}
+
+.newsletter-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+/* ===== Testimonios ===== */
+.testimonials-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.carousel-dots {
+  display: flex;
+  gap: 12px;
+}
+
+.carousel-dot {
+  width: 40px;
+  height: 40px;
+  background-color: var(--color-surface);
+  border-radius: 50%;
+}
+
+.carousel-dot:hover {
+  background-color: var(--color-accent);
+}
+
+/* Carrusel con scroll horizontal; scroll-snap hace que cada tarjeta quede bien ubicada */
+.carousel {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 12px;
+}
+
+.testimonial-card {
+  flex: 0 0 85%;
+  scroll-snap-align: start;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-card);
+  padding: 24px;
+}
+
+.testimonial-card-featured {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.testimonial-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+
+.testimonial-name {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.testimonial-role {
+  font-size: 0.8125rem;
+  margin: 0;
+}
+
+.testimonial-text {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.testimonial-text p {
+  margin: 0;
+}
+
+/* ===== Pie de página ===== */
+.site-footer {
+  background-color: var(--color-footer);
+  padding: 24px 0;
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footer-copy {
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+  margin: 0;
+}
+
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.footer-links a {
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--color-accent);
+}
+
+/* ===== Tablet ===== */
+@media (min-width: 768px) {
+  .hero-title {
+    font-size: 2.75rem;
+  }
+
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .about-content,
+  .services-content,
+  .faq-content {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .faq-content {
+    align-items: center;
+  }
+
+  .testimonial-card {
+    flex-basis: 45%;
+  }
+
+  .footer-content {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+/* ===== Escritorio ===== */
+@media (min-width: 1000px) {
+  /* En escritorio el menú siempre se ve y el botón hamburguesa se oculta */
+  .menu-button {
+    display: none;
+  }
+
+  .main-nav {
+    display: block;
+    width: auto;
+  }
+
+  .nav-list {
+    display: flex;
+    gap: 28px;
+    margin: 0;
+  }
+
+  .nav-link {
+    padding: 0;
+  }
+
+  .hero {
+    padding: 120px 0 140px;
+  }
+
+  .hero-title {
+    font-size: 3.5rem;
+  }
+
+  section {
+    padding: 96px 0;
+  }
+
+  .testimonial-card {
+    flex-basis: 31%;
+  }
+}
